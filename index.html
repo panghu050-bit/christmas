@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<title>🎄 Merry Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(#020024, #090979, #00d4ff);
+  color: white;
+  font-family: "Arial", sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+h1 {
+  margin-top: 30px;
+}
+#tree {
+  font-family: monospace;
+  white-space: pre;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+<body>
+
+<h1>🎄 Merry Christmas 🎄</h1>
+<p>願你平安、溫暖、被愛包圍</p>
+<pre id="tree"></pre>
+
+<script>
+const tree = [
+"          ★",
+"         ***",
+"        *****",
+"       *******",
+"      *********",
+"     ***********",
+"    *************",
+"   ***************",
+"  *****************",
+"         |||",
+"         |||"
+];
+
+let i = 0;
+const el = document.getElementById("tree");
+function drawTree() {
+  if (i < tree.length) {
+    el.textContent += tree[i] + "\n";
+    i++;
+    setTimeout(drawTree, 300);
+  }
+}
+drawTree();
+
+for (let i = 0; i < 50; i++) {
+  let snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = 3 + Math.random() * 5 + "s";
+  snow.style.fontSize = 10 + Math.random() * 20 + "px";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
